@@ -1,0 +1,32 @@
+{% extends 'cine/layouts/main.html' %}
+
+{% block title %}
+    MovieSite | HomePage
+{% endblock title %}
+
+{% block content %}
+<div class="container" style="margin-top: 70px;">
+    <div class="row">
+        <div class="col-12">
+            <h2>Home</h2>
+            <hr>
+            {% include 'cine/inc/messege.html' %}
+        </div>
+        {% for item in movie %}
+            <div class="col-md-3">
+              <div class="card mb-4">
+                <img src="{{ item.movie_poster.url }}" class="card-img-top" alt="Movie Poster">
+                <div class="card-body">
+                  <h5 class="card-title">Movie Name : {{ item.name }}</h5>
+                  <h5 class="card-text">Actor : {{ item.actor }}</h5>
+                  <h6 class="card-text">Director : {{ item.director }}</h6>
+                  <h6 class="card-text">Producer : {{ item.producer }}</h6>
+                </div>
+              </div>
+            </div>
+          {% endfor %}  
+    </div>
+</div>
+
+
+{% endblock content %}

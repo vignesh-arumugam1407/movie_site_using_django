@@ -1,0 +1,35 @@
+{% extends 'cine/layouts/main.html' %}
+
+{% block title %}
+    MovieSite | Gener Image
+{% endblock title %}
+{{gener}}
+{% block content %}
+<section class="bg-light py-5 my-5">
+    <div class="container">
+        <h2> Movies in {{gener}}</h2>
+        <div class="row">
+            <div class="col-12">
+                <h4 class="mb-5">TRENDING MOVIES</h4>
+                <hr style="border-color: whitesmoke;">
+                {% include 'cine/inc/messege.html' %}
+            </div>
+            {% for item in movie %}
+            <div class="col-md-3">
+              <div class="card mb-4">
+                <img src="{{ item.movie_poster.url }}" class="card-img-top" alt="Movie Poster">
+                <div class="card-body">
+                  <h5 class="card-title">Movie Name : {{ item.name }}</h5>
+                  <h5 class="card-text">Actor : {{ item.actor }}</h5>
+                  <h6 class="card-text">Director : {{ item.director }}</h6>
+                  <h6 class="card-text">Producer : {{ item.producer }}</h6>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+{% endblock content %}

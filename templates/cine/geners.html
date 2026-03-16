@@ -1,0 +1,55 @@
+{% extends 'cine/base.html' %}
+
+{% block title %}Genres - CineMax{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4 text-center">
+        <i class="bi bi-collection"></i> Movie Genres
+    </h2>
+
+    {% if geners %}
+    <div class="row">
+        {% for gen in geners %}
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="card h-100 shadow-sm genre-card">
+                {% if gen.poster %}
+                <img src="{{ gen.poster.url }}" class="card-img-top" alt="{{ gen.name }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="bi bi-collection text-white" style="font-size: 3rem;"></i>
+                </div>
+                {% endif %}
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ gen.name }}</h5>
+                    <p class="card-text text-muted">{{ gen.description }}</p>
+                    <span class="badge bg-warning text-dark">
+                        <i class="bi bi-star-fill"></i> {{ gen.rating }}/10
+                    </span>
+                </div>
+                <div class="card-footer bg-white border-top-0 text-center">
+                    <a href="{% url 'gener' gen.name %}" class="btn btn-primary">
+                        <i class="bi bi-eye"></i> View Movies
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center">
+        <i class="bi bi-info-circle"></i> No genres available at the moment.
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .genre-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .genre-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+    }
+</style>
+{% endblock %}

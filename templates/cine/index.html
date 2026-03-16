@@ -1,0 +1,77 @@
+{% extends 'cine/base.html' %}
+
+{% block title %}Home - CineMax{% endblock %}
+
+{% block content %}
+<div class="hero-section bg-dark text-white py-5 mb-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold">Welcome to CineMax</h1>
+                <p class="lead">Discover the best movies, explore genres, and enjoy your favorite films.</p>
+                <a href="{% url 'gener' %}" class="btn btn-primary btn-lg">Explore Movies</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h2 class="mb-4"><i class="bi bi-fire"></i> Trending Movies</h2>
+
+    {% if movie %}
+    <div class="row">
+        {% for m in movie %}
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="card h-100 shadow-sm movie-card">
+                {% if m.poster %}
+                <img src="{{ m.poster.url }}" class="card-img-top" alt="{{ m.name }}" style="height: 350px; object-fit: cover;">
+                {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 350px;">
+                    <i class="bi bi-film text-white" style="font-size: 4rem;"></i>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ m.name }}</h5>
+                    <p class="card-text text-muted mb-1">
+                        <i class="bi bi-person"></i> {{ m.actor }}
+                    </p>
+                    <p class="card-text text-muted mb-1">
+                        <i class="bi bi-camera-reels"></i> {{ m.director }}
+                    </p>
+                    <p class="card-text">
+                        <span class="badge bg-warning text-dark">
+                            <i class="bi bi-star-fill"></i> {{ m.rating }}/10
+                        </span>
+                    </p>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <small class="text-muted">Released: {{ m.release_date }}</small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> No trending movies available at the moment. Check back later!
+    </div>
+    {% endif %}
+
+    <div class="text-center mt-4 mb-4">
+        <a href="{% url 'gener' %}" class="btn btn-outline-dark">View All Genres</a>
+    </div>
+</div>
+
+<style>
+    .movie-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .movie-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+    }
+    .hero-section {
+        background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200') center/cover;
+    }
+</style>
+{% endblock %}

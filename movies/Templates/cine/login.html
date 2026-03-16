@@ -1,0 +1,38 @@
+{% extends 'cine/layouts/main.html' %}
+
+{% block title %}
+    MovieSite | Registration
+{% endblock title %}
+
+{% block content %}
+<div class="container" style="margin-top: 70px";>
+    <div class="row">
+        <div class="col-12">
+            <h2>Login Page</h2>
+            <hr>
+            {% include 'cine/inc/messege.html' %}
+        </div>
+    </div>
+    <section class="py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-6">
+                 <form action="" method="POST">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label for="" class="form-control py-3" >USERNAMRE</label>
+                        <input type="text" name="username" id="username" class="form-control" placeholder="Enter Your Username">
+                    </div>
+                    <div class="mb-4">
+                        <label for="" class="form-control">PASSWORD</label>
+                        <input type="password" name="password" id="password" class="form-control" placeholder="Enter Your password">
+                    </div>
+                    <button class="btn btn-primary" type="submit">Login</button>
+                 </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+{% endblock content %}

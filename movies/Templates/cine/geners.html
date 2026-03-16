@@ -1,0 +1,51 @@
+{% extends 'cine/layouts/main.html' %}
+
+{% block title %}
+    MovieSite | Geners
+{% endblock title %}
+
+{% block content %}
+
+<section class="container py-5 px-10 text-center" style="margin-top: 40px;">
+    <div class="row ">
+        <div class="col-lg-6">
+            <h1> Movie Website </h1>
+            <p> 
+                <a href="" class="btn btn-primary my-2">Already User</a>
+                <a href="" class="btn btn-primary my-2">Register</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="bg-light py-5 my-5">
+    <div class="container">
+        <div class="row">
+           <div class="col-12">
+                <h4 class="mb-5">Geners</h4>
+                <hr style="border-color: whitesmoke;">
+                {% include 'cine/inc/messege.html' %}
+            </div>
+
+            {% for item in geners %}
+    <div class="col-lg-3 col-md-4 ">
+        <a href="/gener/{{ item.name }}">
+    <div class="card my-3 p-2 ">
+        {% if item.poster %}
+        <img src="{{ item.poster.url }}" class="card-img-top" alt="Geners" style="height: 350px; width: auto;">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{item.name}}</h5>
+          <p class="card-text " style="height:80px" >{{item.description}}</p>
+        </div>
+    </a>
+    </div>
+</div>
+      {% endfor %}
+        </div>
+    </div>
+
+
+</section>
+
+{% endblock content %}
